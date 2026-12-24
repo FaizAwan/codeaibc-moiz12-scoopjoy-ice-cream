@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ScoopJoy — Ice Cream Parlour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#a9eec4; --mint2:#d9fbe7; --pink:#ff4d8d; --pink-d:#e91e6e;
+  --choc:#4a2410; --choc2:#6b3a1e; --cream:#fff8ec; --card:#ffffff;
+  --ink:#3d1c0d; --muted:#7a5a48; --yellow:#ffc93c; --sky:#4cc9f0;
+  --line:#3d1c0d; --shadow:6px 6px 0 var(--choc);
+}
+@media (prefers-color-scheme:dark){
+  :root{--mint:#173d2a;--mint2:#1f4d35;--cream:#241109;--card:#331a0c;--ink:#fff3e2;--muted:#d8b49a;--line:#0f0602;--shadow:6px 6px 0 #000}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.fred{font-family:'Fredoka',sans-serif}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* checker strip */
+.checker{height:18px;background:repeating-conic-gradient(var(--choc) 0% 25%,var(--cream) 0% 50%) 0 0/36px 36px}
+@media(prefers-color-scheme:dark){.checker{background:repeating-conic-gradient(#000 0% 25%,var(--pink) 0% 50%) 0 0/36px 36px}}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:3px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;max-width:1180px;margin:0 auto}
+.logo{font-family:'Fredoka';font-weight:700;font-size:1.7rem;letter-spacing:.5px;text-decoration:none}
+.logo b{color:var(--pink-d)} .logo span{white-space:nowrap;background:var(--yellow);border:2.5px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.95rem;vertical-align:middle;box-shadow:3px 3px 0 var(--choc);color:#3d1c0d}
+.nav-links{display:flex;gap:22px;font-weight:800}
+.nav-links a{text-decoration:none;padding:8px 2px}
+.nav-links a:hover{color:var(--pink-d)}
+.cart-btn{background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:900;box-shadow:4px 4px 0 var(--choc);transition:transform .15s}
+.cart-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--choc)}
+/* hero */
+.hero{background:var(--mint);position:relative;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:54px 20px 90px;max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.badge{display:inline-block;background:var(--card);border:2.5px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:900;font-size:.85rem;box-shadow:3px 3px 0 var(--choc);transform:rotate(-2deg)}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;font-weight:700;margin:18px 0 14px;text-transform:uppercase}
+.hero h1 .pink{color:var(--pink-d);-webkit-text-stroke:2px var(--choc);paint-order:stroke fill}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero p.lead{font-size:1.15rem;font-weight:700;color:var(--muted);max-width:480px;line-height:1.55}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{border:3px solid var(--line);border-radius:999px;padding:13px 28px;font-weight:900;font-size:1rem;text-decoration:none;display:inline-flex;align-items:center;box-shadow:5px 5px 0 var(--choc);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--choc)}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-white{background:var(--card);color:var(--ink)}
+.hero-stats{display:flex;gap:26px;margin-top:32px;flex-wrap:wrap}
+.hero-stats div b{font-family:'Fredoka';font-size:1.6rem;display:block}
+.hero-stats div span{font-weight:800;color:var(--muted);font-size:.85rem}
+.hero-img{position:relative}
+.hero-img img{width:100%;max-width:470px;display:block;margin:0 auto;border:4px solid var(--line);border-radius:46% 54% 52% 48%/38% 40% 60% 62%;box-shadow:10px 10px 0 var(--choc);animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+.sticker{position:absolute;background:var(--yellow);color:#3d1c0d;border:3px solid var(--line);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-family:'Fredoka';font-weight:700;font-size:.92rem;line-height:1.15;transform:rotate(12deg);box-shadow:4px 4px 0 var(--choc);right:2%;top:-6px;animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(372deg)}}
+.sprinkle{position:absolute;width:22px;height:7px;border-radius:99px;opacity:.85;animation:fall linear infinite;z-index:1}
+@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(720px) rotate(540deg)}}
+.drip{display:block;width:100%;margin-bottom:-1px}
+/* marquee */
+.marquee{background:var(--pink);color:#fff;border-top:3px solid var(--line);border-bottom:3px solid var(--line);overflow:hidden;padding:10px 0;margin:-26px 0 10px;position:relative;z-index:3}
+.marquee-track{display:flex;gap:38px;white-space:nowrap;font-family:'Fredoka';font-weight:600;font-size:1.15rem;animation:scrollX 22s linear infinite;width:max-content}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+section{padding:64px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 38px}
+.sec-head .tag{display:inline-block;background:var(--sky);color:#10303d;border:2.5px solid var(--line);border-radius:999px;padding:4px 16px;font-weight:900;font-size:.82rem;box-shadow:3px 3px 0 var(--choc);transform:rotate(-1.5deg)}
+.sec-head h2{font-size:clamp(2rem,5vw,3.1rem);margin:14px 0 8px;line-height:1.05}
+.sec-head p{color:var(--muted);font-weight:700;line-height:1.55}
+/* builder */
+.builder{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+.stage{background:var(--mint2);border:3px solid var(--line);border-radius:32px;box-shadow:var(--shadow);padding:26px 20px 20px;text-align:center;position:sticky;top:92px;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.55) 0 60px,transparent 61px),radial-gradient(circle at 85% 70%,rgba(255,255,255,.4) 0 46px,transparent 47px)}
+.cone-zone{position:relative;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;z-index:2}
+.scoop{width:168px;height:104px;border:3.5px solid var(--line);border-radius:50% 50% 46% 46%/72% 72% 30% 30%;margin-bottom:-34px;position:relative;animation:drop .55s cubic-bezier(.2,1.6,.4,1);box-shadow:inset -14px -10px 0 rgba(0,0,0,.12),inset 12px 12px 0 rgba(255,255,255,.35)}
+.scoop::after{content:"";position:absolute;left:8%;right:8%;bottom:-12px;height:22px;background:inherit;border:3.5px solid var(--line);border-top:none;border-radius:0 0 50% 50%/0 0 100% 100%}
+@keyframes drop{0%{transform:translateY(-260px) scale(.7);opacity:0}70%{transform:translateY(8px) scale(1.06,.92)}100%{transform:translateY(0) scale(1)}}
+.scoop .dots{position:absolute;inset:14px 22px;pointer-events:none}
+.scoop .dots i{position:absolute;width:16px;height:5px;border-radius:99px}
+.cherry{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:44px;height:44px;background:radial-gradient(circle at 32% 28%,#ff8fa3,#e0113c 65%);border:3px solid var(--line);border-radius:50%;z-index:5}
+.cherry::before{content:"";position:absolute;top:-20px;left:24px;width:22px;height:22px;border-top:4px solid #5b3413;border-right:4px solid #5b3413;border-radius:50%}
+.wafer{position:absolute;right:-44px;top:-58px;width:26px;height:120px;background:repeating-linear-gradient(45deg,#e8b06a 0 12px,#a96a2e 12px 24px);border:3px solid var(--line);border-radius:12px;transform:rotate(28deg);z-index:1}
+.cone{width:150px;height:190px;margin-top:6px;background:repeating-linear-gradient(45deg,transparent 0 16px,rgba(122,66,18,.45) 16px 19px),repeating-linear-gradient(-45deg,transparent 0 16px,rgba(122,66,18,.45) 16px 19px),linear-gradient(#f2b25c,#d98a33);clip-path:polygon(0 0,100% 0,52% 100%,48% 100%);border-radius:8px;z-index:1;position:relative}
+.cone.cup{clip-path:none;width:190px;height:110px;border:3.5px solid var(--line);border-radius:12px 12px 40px 40px;background:repeating-linear-gradient(90deg,var(--pink) 0 24px,#fff 24px 48px)}
+.empty-hint{font-weight:900;color:var(--muted);margin-bottom:16px;position:relative;z-index:2}
+.stage-total{position:relative;z-index:2;margin-top:16px;font-family:'Fredoka';font-size:1.5rem}
+.stage-total b{color:var(--pink-d)}
+.panel h3{font-size:1.25rem;margin:22px 0 12px}
+.panel h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:2.5px solid var(--line);border-radius:999px;padding:8px 16px 8px 9px;font-weight:900;box-shadow:3px 3px 0 var(--choc);transition:transform .12s;color:var(--ink)}
+.chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--choc)}
+.chip .dot{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line);flex:none}
+.chip small{color:var(--muted);font-weight:800}
+.chip.on{background:var(--yellow);color:#3d1c0d}
+.builder-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn-ghost{background:var(--card);color:var(--ink)}
+/* flavours */
+.flavours-bg{background:var(--choc);color:#fff8ec}
+@media(prefers-color-scheme:dark){.flavours-bg{background:#170a03}}
+.flavours-bg .sec-head p{color:#e8c9ae}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.filters button{background:transparent;color:#fff8ec;border:2.5px solid #fff8ec;border-radius:999px;padding:9px 22px;font-weight:900}
+.filters button.on{background:var(--yellow);color:#3d1c0d;border-color:var(--yellow)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.fcard{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:26px;padding:24px 20px;box-shadow:6px 6px 0 rgba(0,0,0,.55);transition:transform .2s}
+.fcard:hover{transform:translateY(-7px) rotate(-1deg)}
+.mini-scoop{width:96px;height:74px;margin:0 auto 8px;border:3.5px solid var(--line);border-radius:50% 50% 46% 46%/74% 74% 28% 28%;position:relative;box-shadow:inset -10px -8px 0 rgba(0,0,0,.12),inset 9px 9px 0 rgba(255,255,255,.35)}
+.mini-scoop::after{content:"";position:absolute;left:6%;right:6%;bottom:-10px;height:18px;background:inherit;border:3.5px solid var(--line);border-top:none;border-radius:0 0 50% 50%/0 0 100% 100%}
+.mini-cone{width:64px;height:64px;margin:2px auto 14px;background:repeating-linear-gradient(45deg,transparent 0 11px,rgba(122,66,18,.45) 11px 13px),repeating-linear-gradient(-45deg,transparent 0 11px,rgba(122,66,18,.45) 11px 13px),linear-gradient(#f2b25c,#d98a33);clip-path:polygon(0 0,100% 0,53% 100%,47% 100%)}
+.fcard h3{text-align:center;font-size:1.22rem}
+.fcard p{text-align:center;color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.45;margin:7px 0 14px;min-height:40px}
+.fcard .row{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:'Fredoka';font-size:1.25rem}
+.add-btn{background:var(--pink);color:#fff;border:2.5px solid var(--line);border-radius:999px;padding:7px 18px;font-weight:900;box-shadow:3px 3px 0 var(--choc)}
+.add-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--choc)}
+.taggy{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--mint);color:#14532d;border:2px solid var(--line);border-radius:99px;padding:2px 10px}
+/* sundae banner */
+.sundae{background:var(--pink);border:3px solid var(--line);border-radius:36px;box-shadow:var(--shadow);color:#fff;padding:44px;display:grid;grid-template-columns:1.3fr .7fr;gap:26px;align-items:center;overflow:hidden;position:relative}
+.sundae h2{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05}
+.sundae p{font-weight:700;line-height:1.6;margin:12px 0 22px;max-width:520px}
+.sundae .btn{background:var(--yellow);color:#3d1c0d}
+.sundae-art{font-size:9rem;text-align:center;animation:bob 4s ease-in-out infinite;line-height:1}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow);position:relative}
+.step .num{font-family:'Fredoka';font-size:3.4rem;font-weight:700;color:transparent;-webkit-text-stroke:2.5px var(--pink-d);line-height:1}
+.step h3{margin:12px 0 8px;font-size:1.3rem}
+.step p{color:var(--muted);font-weight:700;line-height:1.55}
+/* reviews + visit */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.review{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:5px 5px 0 var(--choc);margin-bottom:18px}
+.review:nth-child(odd){transform:rotate(-1deg)} .review:nth-child(even){transform:rotate(1deg)}
+.stars{color:#f5a623;letter-spacing:3px;font-size:1.05rem}
+.review p{font-weight:700;line-height:1.55;margin:8px 0}
+.review b{color:var(--pink-d)}
+.visit{background:var(--mint2);border:3px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px}
+.visit h3{font-size:1.6rem;margin-bottom:16px}
+.visit li{list-style:none;font-weight:800;padding:11px 0;border-bottom:2px dashed rgba(61,28,13,.3);display:flex;justify-content:space-between;gap:14px}
+.visit li span{color:var(--muted);text-align:right}
+footer{background:var(--choc);color:#fff8ec;padding:48px 0 34px;text-align:center}
+footer .logo{color:#fff8ec}
+footer p{color:#e8c9ae;font-weight:700;margin-top:10px}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(30,10,2,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--cream);z-index:90;border-left:3px solid var(--line);transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,1,.3,1),visibility .35s;display:flex;flex-direction:column;padding:24px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer.open{transform:none;visibility:visible}
+.drawer h3{font-size:1.7rem}
+.drawer .close{align-self:flex-end;background:var(--card);border:2.5px solid var(--line);border-radius:50%;width:42px;height:42px;font-weight:900;box-shadow:3px 3px 0 var(--choc);color:var(--ink)}
+.order-items{flex:1;overflow:auto;margin:18px 0}
+.oitem{background:var(--card);border:2.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:4px 4px 0 var(--choc)}
+.oitem b{display:block;margin-bottom:4px}
+.oitem small{color:var(--muted);font-weight:700;line-height:1.45;display:block}
+.oitem .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.qty{display:inline-flex;align-items:center;gap:10px;font-weight:900}
+.qty button{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);background:var(--yellow);font-weight:900;color:#3d1c0d}
+.empty{text-align:center;color:var(--muted);font-weight:800;padding:40px 10px;line-height:1.6}
+.drawer-total{display:flex;justify-content:space-between;font-family:'Fredoka';font-size:1.4rem;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--choc);color:#fff8ec;border:3px solid var(--line);border-radius:999px;padding:13px 26px;font-weight:900;z-index:120;transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:5px 5px 0 rgba(0,0,0,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:1}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding-top:38px;text-align:center}
+  .hero p.lead{margin:0 auto}.hero-cta,.hero-stats{justify-content:center}
+  .builder{grid-template-columns:1fr}.stage{position:static}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps,.two{grid-template-columns:1fr}
+  .sundae{grid-template-columns:1fr;padding:32px 24px;text-align:center}
+  .sundae p{margin-inline:auto}.sundae-art{font-size:6.5rem}
+  .nav-links{display:none}
+}
+@media(max-width:520px){.logo span{display:none}.grid{grid-template-columns:1fr}.cone-zone{height:360px}.sticker{width:86px;height:86px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="checker"></div>
+<nav><div class="nav-in">
+  <a class="logo" href="#">Scoop<b>Joy</b> <span>EST. 2019</span></a>
+  <div class="nav-links"><a href="#builder">Build a Cone</a><a href="#flavours">Flavours</a><a href="#visit">Visit Us</a></div>
+  <button class="cart-btn" id="cartBtn">🍨 My Order (<span id="cartCount">0</span>)</button>
+</div></nav>
+
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge">★ Small-batch · Churned fresh every morning</span>
+      <h1>Life is short.<br><span class="pink">Eat the</span><br><span class="outline">scoop.</span></h1>
+      <p class="lead">Eight joyful flavours, crunchy waffle cones baked in-house, and a build-your-own tower as tall as your courage. No boring scoops allowed.</p>
+      <div class="hero-cta">
+        <a class="btn btn-pink" href="#builder">Build my cone →</a>
+        <a class="btn btn-white" href="#flavours">See flavours</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>8</b><span>flavours daily</span></div>
+        <div><b>4.9★</b><span>2,300+ reviews</span></div>
+        <div><b>5</b><span>scoops max tower</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/img1.jpg" alt="Illustration of a triple-scoop ice cream cone with strawberry, mint and chocolate scoops, a cherry and sprinkles">
+      <div class="sticker">TRIPLE SCOOP<br>Rs 450</div>
+    </div>
+  </div>
+  <svg class="drip" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff8ec" d="M0,70 L0,28 Q60,58 120,30 Q165,8 210,34 Q250,62 300,36 Q345,12 395,38 Q440,64 495,34 Q540,10 590,36 Q640,62 695,32 Q740,8 790,36 Q840,64 895,34 Q940,12 990,38 Q1040,62 1095,32 Q1140,10 1190,36 Q1240,60 1295,34 Q1340,12 1390,36 Q1420,50 1440,34 L1440,70 Z"/></svg>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<section id="builder"><div class="wrap">
+  <div class="sec-head reveal"><span class="tag">THE SCOOP LAB</span>
+    <h2>Stack your own tower</h2>
+    <p>Tap flavours to drop scoops onto your cone — up to five high. Add toppings, pick your base, and watch the price build itself.</p></div>
+  <div class="builder">
+    <div class="stage reveal">
+      <div class="cone-zone">
+        <div class="empty-hint" id="emptyHint">Your cone is empty…<br>tap a flavour to drop the first scoop 👇</div>
+        <div class="stack" id="stack"></div>
+        <div class="cone" id="coneEl"></div>
+      </div>
+      <div class="stage-total">Tower total: <b id="towerTotal">Rs 0</b></div>
+    </div>
+    <div class="panel reveal">
+      <h3>1 · Pick your scoops</h3>
+      <div class="chips" id="flavourChips"></div>
+      <h3>2 · Toppings <small style="color:var(--muted)">(tap to toggle)</small></h3>
+      <div class="chips" id="toppingChips"></div>
+      <h3>3 · Choose your base</h3>
+      <div class="chips" id="baseChips"></div>
+      <div class="builder-actions">
+        <button class="btn btn-pink" id="addTower">Add tower to order</button>
+        <button class="btn btn-ghost" id="undoBtn">↩ Undo scoop</button>
+        <button class="btn btn-ghost" id="clearBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="flavours-bg" id="flavours"><div class="wrap">
+  <div class="sec-head reveal"><span class="tag">TODAY'S CABINET</span>
+    <h2>Eight scoops of happiness</h2>
+    <p>Every flavour is churned in small batches. Hit “Add scoop” and it lands straight on your tower in the Scoop Lab.</p></div>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All flavours</button>
+    <button data-f="fruity">🍓 Fruity</button>
+    <button data-f="creamy">🥛 Creamy</button>
+    <button data-f="choco">🍫 Chocolatey</button>
+  </div>
+  <div class="grid" id="flavourGrid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sundae reveal">
+    <div>
+      <h2>Sundae of the week:<br>The Karachi Sunset</h2>
+      <p>Mango + strawberry scoops under a warm white-chocolate drizzle, crushed pistachio, and a wafer sail. Only this week — when the sun sets on Sunday, it's gone.</p>
+      <button class="btn" id="sundaeBtn">Add the Sunset — Rs 650</button>
+    </div>
+    <div class="sundae-art" aria-hidden="true">🍨</div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><span class="tag">HOW IT WORKS</span><h2>Three licks to joy</h2></div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">01</div><h3>Stack it</h3><p>Build your tower in the Scoop Lab or pick a classic from the cabinet. Five scoops if you're feeling brave.</p></div>
+    <div class="step reveal"><div class="num">02</div><h3>We scoop it</h3><p>Your order slip goes to the counter, cones are warmed, scoops are rolled fresh — never pre-scooped, never sad.</p></div>
+    <div class="step reveal"><div class="num">03</div><h3>Lick fast</h3><p>Grab it at the window in about five minutes. Brain freeze is complimentary and entirely your own fault.</p></div>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap">
+  <div class="two">
+    <div class="reveal">
+      <div class="sec-head" style="text-align:left;margin:0 0 26px"><span class="tag">SCOOP TALK</span><h2>People are licking it</h2></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Stacked five scoops, survived four. The mint actually tastes like mint, not toothpaste. 10/10 would tower again.”</p><b>— Ayesha, regular since 2021</b></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“The waffle cone alone deserves its own fan club. Warm, crunchy, smells like a fairground.”</p><b>— Daniyal, cone critic</b></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Brought my kids for one scoop each. Left with a Karachi Sunset and zero regrets.”</p><b>— Mrs. Farooq, Sunday visitor</b></div>
+    </div>
+    <div class="visit reveal">
+      <h3>📍 Visit the parlour</h3>
+      <ul>
+        <li>Address <span>Shop 7, Food Street,<br>Commander City</span></li>
+        <li>Mon – Thu <span>12 pm – 11 pm</span></li>
+        <li>Fri – Sun <span>12 pm – 1 am</span></li>
+        <li>Call / WhatsApp <span>0300-1234567</span></li>
+        <li>Home delivery <span>Within 5 km · Rs 150</span></li>
+        <li>Party tubs <span>1L / 2L / 5L on order</span></li>
+      </ul>
+      <a class="btn btn-pink" href="#builder" style="margin-top:22px">Start my order →</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <a class="logo" href="#">Scoop<b>Joy</b></a>
+  <p>Churned fresh daily · No boring scoops · Brain freeze complimentary</p>
+  <p style="font-size:.85rem;margin-top:16px">© 2026 ScoopJoy Ice Cream Parlour</p>
+</footer>
+<div class="checker"></div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <button class="close" id="closeDrawer" aria-label="Close order">✕</button>
+  <h3>🍨 Your order</h3>
+  <div class="order-items" id="orderItems"></div>
+  <div class="drawer-total"><span>Total</span><span id="orderTotal">Rs 0</span></div>
+  <button class="btn btn-pink" id="copyOrder" style="justify-content:center;width:100%">Copy order slip</button>
+  <p style="text-align:center;color:var(--muted);font-weight:700;font-size:.88rem;margin-top:12px">Show the slip at the counter or WhatsApp it to us.</p>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+var FLAVOURS=[
+ {id:'strawberry',name:'Strawberry Cloud',cat:'fruity',price:180,color:'#ff7fab',desc:'Real strawberries folded into whipped cream. Pink, proud, unapologetic.',tag:'Bestseller'},
+ {id:'mango',name:'Mango Tango',cat:'fruity',price:200,color:'#ffb703',desc:'Sindhri mangoes, a squeeze of lime, zero shortcuts.',tag:'Seasonal'},
+ {id:'mint',name:'Mint Choc Chip',cat:'creamy',price:190,color:'#7fe3b1',desc:'Cool garden mint with dark chocolate shards in every bite.',tag:'Classic'},
+ {id:'vanilla',name:'Vanilla Bean',cat:'creamy',price:170,color:'#fff1cf',desc:'Madagascar vanilla pods steeped overnight. Simple, perfect.',tag:'Classic'},
+ {id:'pistachio',name:'Pistachio Royal',cat:'creamy',price:260,color:'#a7c957',desc:'Roasted pistachios ground in-house. Nutty, rich, regal.',tag:'Premium'},
+ {id:'chocolate',name:'Midnight Chocolate',cat:'choco',price:190,color:'#6b3a1e',desc:'70% dark chocolate, fudge ripples, dangerously smooth.',tag:'Bestseller'},
+ {id:'cookies',name:'Cookies & Cream',cat:'choco',price:210,color:'#e9e2d5',desc:'Crushed cocoa cookies swirled through sweet cream.',tag:'Kids love it'},
+ {id:'coffee',name:'Espresso Crunch',cat:'choco',price:220,color:'#9c6644',desc:'Double espresso with caramelised cocoa nibs on top.',tag:'Grown-ups'}
+];
+var TOPPINGS=[
+ {id:'sprinkles',name:'Rainbow sprinkles',price:50,icon:'🌈'},
+ {id:'cherry',name:'Cherry on top',price:60,icon:'🍒'},
+ {id:'wafer',name:'Wafer stick',price:70,icon:'🧇'},
+ {id:'nuts',name:'Crushed nuts',price:80,icon:'🥜'}
+];
+var BASES=[
+ {id:'waffle',name:'Waffle cone',price:80,icon:'🍦'},
+ {id:'cup',name:'Sundae cup',price:50,icon:'🥣'},
+ {id:'choco-cone',name:'Choco-dipped cone',price:130,icon:'🍫'}
+];
+var stack=[], toppings={}, base=BASES[0], order=[];
+function $(id){return document.getElementById(id)}
+function rs(n){return 'Rs '+n.toLocaleString('en-PK')}
+var toastTimer;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600)}
+
+/* marquee */
+(function(){var items=['STRAWBERRY CLOUD','MANGO TANGO','MINT CHOC CHIP','PISTACHIO ROYAL','MIDNIGHT CHOCOLATE','COOKIES & CREAM','FRESH WAFFLE CONES','CHURNED DAILY'];
+var html=items.map(function(i){return '<span>✦ '+i+'</span>'}).join('');
+$('marquee').innerHTML=html+html;})();
+
+/* falling sprinkles in hero */
+(function(){var hero=$('hero'),cols=['#ff4d8d','#ffc93c','#4cc9f0','#ffffff','#e91e6e'];
+for(var i=0;i<26;i++){var s=document.createElement('span');s.className='sprinkle';
+s.style.left=Math.random()*100+'%';s.style.top='-30px';
+s.style.background=cols[i%cols.length];
+s.style.animationDuration=(5+Math.random()*6)+'s';
+s.style.animationDelay=(-Math.random()*8)+'s';
+hero.appendChild(s);}})();
+
+/* builder chips */
+FLAVOURS.forEach(function(f){
+  var b=document.createElement('button');b.className='chip';
+  b.innerHTML='<span class="dot" style="background:'+f.color+'"></span>'+f.name+' <small>'+rs(f.price)+'</small>';
+  b.onclick=function(){addScoop(f)};
+  $('flavourChips').appendChild(b);
+});
+TOPPINGS.forEach(function(t){
+  var b=document.createElement('button');b.className='chip';b.dataset.id=t.id;
+  b.innerHTML=t.icon+' '+t.name+' <small>+'+rs(t.price)+'</small>';
+  b.onclick=function(){toppings[t.id]=!toppings[t.id];b.classList.toggle('on',!!toppings[t.id]);renderStack();};
+  $('toppingChips').appendChild(b);
+});
+BASES.forEach(function(bs){
+  var b=document.createElement('button');b.className='chip'+(bs===base?' on':'');
+  b.innerHTML=bs.icon+' '+bs.name+' <small>'+rs(bs.price)+'</small>';
+  b.onclick=function(){base=bs;Array.prototype.forEach.call($('baseChips').children,function(c){c.classList.remove('on')});b.classList.add('on');renderStack();};
+  $('baseChips').appendChild(b);
+});
+
+function towerPrice(){
+  var p=base.price;
+  stack.forEach(function(f){p+=f.price});
+  TOPPINGS.forEach(function(t){if(toppings[t.id])p+=t.price});
+  return p;
+}
+function addScoop(f){
+  if(stack.length>=5){toast('Five scoops is the legal tower limit 😄');return}
+  stack.push(f);renderStack(true);
+  toast(f.name+' dropped on top! 🍦');
+}
+function renderStack(animateLast){
+  var el=$('stack');el.innerHTML='';
+  $('emptyHint').style.display=stack.length?'none':'block';
+  stack.forEach(function(f,i){
+    var d=document.createElement('div');d.className='scoop';
+    d.style.background=f.color;d.style.zIndex=i+2;
+    d.style.width=(178-i*9)+'px';
+    if(!animateLast||i<stack.length-1)d.style.animation='none';
+    if(toppings.sprinkles&&i===stack.length-1){
+      var dots=document.createElement('span');dots.className='dots';
+      var cols=['#ff4d8d','#ffc93c','#4cc9f0','#7fe3b1','#ffffff'];
+      for(var k=0;k<16;k++){var dot=document.createElement('i');
+        dot.style.background=cols[k%cols.length];
+        dot.style.left=(Math.random()*86)+'%';dot.style.top=(Math.random()*72)+'%';
+        dot.style.transform='rotate('+(Math.random()*160)+'deg)';dots.appendChild(dot);}
+      d.appendChild(dots);
+    }
+    if(i===stack.length-1){
+      if(toppings.cherry){var c=document.createElement('span');c.className='cherry';d.appendChild(c)}
+      if(toppings.wafer){var w=document.createElement('span');w.className='wafer';d.appendChild(w)}
+    }
+    el.appendChild(d);
+  });
+  $('coneEl').className='cone'+(base.id==='cup'?' cup':'');
+  $('towerTotal').textContent=rs(towerPrice());
+}
+$('undoBtn').onclick=function(){if(stack.length){stack.pop();renderStack()}else toast('Nothing to undo — cone is already empty')};
+$('clearBtn').onclick=function(){stack=[];toppings={};
+  Array.prototype.forEach.call($('toppingChips').children,function(c){c.classList.remove('on')});
+  renderStack();toast('Cone cleared. Fresh start!')};
+$('addTower').onclick=function(){
+  if(!stack.length){toast('Add at least one scoop first 🍦');return}
+  var tops=TOPPINGS.filter(function(t){return toppings[t.id]}).map(function(t){return t.name});
+  var detail=stack.map(function(f){return f.name}).join(' + ')+' · '+base.name+(tops.length?' · '+tops.join(', '):'');
+  order.push({name:stack.length+'-scoop tower',detail:detail,price:towerPrice(),qty:1});
+  stack=[];toppings={};
+  Array.prototype.forEach.call($('toppingChips').children,function(c){c.classList.remove('on')});
+  renderStack();renderOrder();toast('Tower added to your order 🍨');openDrawer();
+};
+
+/* flavour cards */
+function renderFlavours(filter){
+  var g=$('flavourGrid');g.innerHTML='';
+  FLAVOURS.filter(function(f){return filter==='all'||f.cat===filter}).forEach(function(f){
+    var card=document.createElement('div');card.className='fcard';
+    card.innerHTML='<div style="text-align:center"><span class="taggy">'+f.tag+'</span></div>'+
+      '<div class="mini-scoop" style="background:'+f.color+'"></div><div class="mini-cone"></div>'+
+      '<h3>'+f.name+'</h3><p>'+f.desc+'</p>'+
+      '<div class="row"><span class="price">'+rs(f.price)+'</span><button class="add-btn">Add scoop</button></div>';
+    card.querySelector('.add-btn').onclick=function(){
+      addScoop(f);
+      document.getElementById('builder').scrollIntoView({behavior:'smooth'});
+    };
+    g.appendChild(card);
+  });
+}
+renderFlavours('all');
+Array.prototype.forEach.call($('filters').children,function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call($('filters').children,function(x){x.classList.remove('on')});
+    b.classList.add('on');renderFlavours(b.dataset.f);
+  };
+});
+$('sundaeBtn').onclick=function(){
+  order.push({name:'The Karachi Sunset',detail:'Mango + strawberry, white-chocolate drizzle, pistachio, wafer sail',price:650,qty:1});
+  renderOrder();toast('Karachi Sunset added 🌇');openDrawer();
+};
+
+/* order drawer */
+function orderTotal(){return order.reduce(function(s,o){return s+o.price*o.qty},0)}
+function renderOrder(){
+  var box=$('orderItems');box.innerHTML='';
+  $('cartCount').textContent=order.reduce(function(s,o){return s+o.qty},0);
+  if(!order.length){box.innerHTML='<div class="empty">🍦<br>Nothing here yet.<br>Build a tower or pick a flavour!</div>'}
+  order.forEach(function(o,i){
+    var d=document.createElement('div');d.className='oitem';
+    d.innerHTML='<b>'+o.name+'</b><small>'+o.detail+'</small>'+
+      '<div class="row"><span class="qty"><button aria-label="Less">−</button>'+o.qty+'<button aria-label="More">+</button></span><b>'+rs(o.price*o.qty)+'</b></div>';
+    var btns=d.querySelectorAll('button');
+    btns[0].onclick=function(){o.qty--;if(o.qty<1)order.splice(i,1);renderOrder()};
+    btns[1].onclick=function(){o.qty++;renderOrder()};
+    box.appendChild(d);
+  });
+  $('orderTotal').textContent=rs(orderTotal());
+}
+function openDrawer(){$('drawer').classList.add('open');$('overlay').classList.add('open')}
+function closeDrawer(){$('drawer').classList.remove('open');$('overlay').classList.remove('open')}
+$('cartBtn').onclick=openDrawer;
+$('closeDrawer').onclick=closeDrawer;
+$('overlay').onclick=closeDrawer;
+$('copyOrder').onclick=function(){
+  if(!order.length){toast('Your order is empty 🍦');return}
+  var lines=['🍨 ScoopJoy Order','----------------'];
+  order.forEach(function(o){lines.push(o.qty+' × '+o.name+' — '+rs(o.price*o.qty));lines.push('   '+o.detail)});
+  lines.push('----------------','Total: '+rs(orderTotal()));
+  var text=lines.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast('Order slip copied! 📋')},function(){toast(text)});
+  }else toast('Copy not available here — screenshot the slip 📸');
+};
+renderStack();renderOrder();
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
